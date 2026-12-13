@@ -82,12 +82,12 @@ func LoadKeyPair() []string {
 	return []string{
 		`-----BEGIN OPENSSH PRIVATE KEY-----
 b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-QyNTUxOQAAACCb9O27Iw1d0uTJS8QZ1Hd1l54D7tWNJgchEqh+fF7xyAAAAJA1N0zJNTdM
-yQAAAAtzc2gtZWQyNTUxOQAAACCb9O27Iw1d0uTJS8QZ1Hd1l54D7tWNJgchEqh+fF7xyA
-AAAED5fX1U0S1jTMBuVxVvMzWrRERHpS6qEcTQafq8+9Mga5v07bsjDV3S5MlLxBnUd3WX
-ngPu1Y0mByESqH58XvHIAAAAC2VjMi1zZXJ2aWNlAQI=
+QyNTUxOQAAACBSXkg9gNyw1aMzOjZDZCsacZTdqttH16rVpE4q+O+ibAAAAJgd+DBkHfgw
+ZAAAAAtzc2gtZWQyNTUxOQAAACBSXkg9gNyw1aMzOjZDZCsacZTdqttH16rVpE4q+O+ibA
+AAAECYekVU25q0F6PwakYxcvVNWlRiUyTGGLT6cZecQbQWJlJeSD2A3LDVozM6NkNkKxpx
+lN2q20fXqtWkTir476JsAAAAEmVtcWFyYW5pQGdtYWlsLmNvbQECAw==
 -----END OPENSSH PRIVATE KEY-----`,
-		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJv07bsjDV3S5MlLxBnUd3WXngPu1Y0mByESqH58XvHI ec2-service",
+		"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFJeSD2A3LDVozM6NkNkKxpxlN2q20fXqtWkTir476Js emqarani@gmail.com",
 	}
 
 }
@@ -95,7 +95,7 @@ func Load() (*Config, error) {
 	_ = godotenv.Load()
 	profileBaseImage := make(map[string]string)
 
-	profileBaseImage["vanilla"] = "rds-template"
+	profileBaseImage["vanilla"] = "ubuntu-22.04"
 	profileBaseImage["ai-worker"] = "ubuntu-22.04"
 	profileBaseImage["gamelift"] = "ubuntu-22.04"
 	profileBaseImage["games"] = "ubuntu-22.04"
@@ -137,7 +137,7 @@ func Load() (*Config, error) {
 		// DB_SSLMODE=require
 		// DB_CHANNEL_BINDING=require
 		NATS: NATSConfig{
-			URL:           getEnv("NATS_URL", "nats://localhost:4222"),
+			URL:           getEnv("NATS_URL", "nats://localhost:6422"),
 			User:          getEnv("NATS_USER", "auth-server"),
 			Password:      getEnv("NATS_PASSWORD", "auth-secret"),
 			SubjectPrefix: getEnv("NATS_PREFIX", "dev.v1"),

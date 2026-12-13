@@ -87,6 +87,21 @@ func (h *InstanceHandler) CreateInstance(c *gin.Context) {
 	req.Image = reqObj.Image
 	req.Name = reqObj.Name
 
+
+
+//  {
+// 	ForwardingPort:0 
+// 	EnvParams:map[] 
+// 	RDSParticulars:map[] 
+// 	Name:xxx 
+// 	ResourceID: 
+// 	Image:ubuntu-22.04 
+// 	Specs:{CPU:2 RAM:2048 Storage:10} 
+// 	Profile:vanilla SessionID: Assets:[] Config:[] CustomAMIID:}
+
+
+
+
 	log.Printf("Create instance request: %v", req)
 	instance, err := h.service.CreateInstance(c.Request.Context(), &req, userID)
 	if err != nil {

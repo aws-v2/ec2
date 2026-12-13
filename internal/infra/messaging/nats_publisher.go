@@ -520,7 +520,7 @@ func (p *NATSPublisher) PublishDownloadTemplateURL(data []byte) (string, error) 
 
 	subject := fmt.Sprintf("%s.s3.task.create_presign_download_url", p.profile)
 
-	log.Printf("[NATS] [REQUEST] subject=%s", subject)
+	log.Printf("[NATS] **[REQUEST] subject=%s", subject)
 
 	msg, err := p.nc.Request(subject, data, 5*time.Second)
 	if err != nil {

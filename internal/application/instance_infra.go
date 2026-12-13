@@ -58,6 +58,9 @@ func (s *InstanceService) EnsureImageExists(imageName string, imagePath string, 
 		return fmt.Errorf("check image %s on host %s: %w", imageName, host.IP, err)
 	}
 
+log.Printf("^^ The terminal command %+v,the result %s", cmd, strings.TrimSpace(out))
+
+
 	if strings.TrimSpace(out) == "exists" {
 		fmt.Printf("Image %s already exists at %s on %s\n", imageName, imagePath, host.IP)
 		return nil

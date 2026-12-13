@@ -70,6 +70,8 @@ func (s *InstanceService) prepareInstanceResources(req *domain.CreateInstanceReq
 	// Checks if we have that base image in servers files
 	var baseImageName string
 
+
+
 	if req.Profile == "custom_ami" {
 		// Custom AMIs are resolved earlier (resolveCustomImage) and are not in imageMap.
 		baseImageName = req.Image
@@ -87,9 +89,34 @@ func (s *InstanceService) prepareInstanceResources(req *domain.CreateInstanceReq
 
 	baseImagePath = filepath.Join(s.imagesDir, baseImageName)
 	if err = s.EnsureImageExists(req.Image, baseImagePath, host); err != nil {
-		return "", "", "", fmt.Errorf("failed to ensure image exists: %w", err)
+		return "", "", "", fmt.Errorf("failed to ensure image (%s) exists on path %s on this host %s, with error : %w ", req.Image, baseImagePath, host.Hostname, err)
 	}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 	// instanceID = fmt.Sprintf(uuid.New().String()[:8])
 
 	// vmName = fmt.Sprintf("%s-vm-%s", req.Profile, instanceID)

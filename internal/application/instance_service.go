@@ -267,7 +267,7 @@ func (s *InstanceService) CreateInstance(ctx context.Context, req *domain.Create
 
 	log.Printf("[SCHEDULER][] %s profile", req.Profile)
 
-	instanceID := fmt.Sprintf(uuid.New().String()[:8])
+	instanceID := fmt.Sprintf("%s", uuid.New().String()[:8])
 
 	vmName := fmt.Sprintf("%s-vm-%s", req.Profile, instanceID)
 
@@ -337,6 +337,28 @@ func (s *InstanceService) CreateInstance(ctx context.Context, req *domain.Create
 		req.Image = resolveImage(req.Profile, s.profileBaseImage)
 		log.Printf("[AMIRESOLVE] using profile base image: profile=%s image=%v", req.Profile, req.Image)
 	}
+
+
+
+// &{
+// 	ForwardingPort:0 
+// 	EnvParams:map[] 
+// 	RDSParticulars:map[] 
+// 	Name:xxx 
+// 	ResourceID: 
+// 	Image:rds-template 
+// 	Specs:{CPU:2 RAM:2048 Storage:10} 
+// 	Profile:vanilla SessionID: 
+// 	Assets:[] Config:[] CustomAMIID:}" profile=dev service=ec2-service
+
+
+
+
+
+
+
+
+
 
 	// Step 1: Validate image and acquire IAM token
 	// TODO: this shouldbe removed, all it dos is ensure the iage exists froma mapno the acutal host

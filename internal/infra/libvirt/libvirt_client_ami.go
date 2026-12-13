@@ -47,10 +47,14 @@ func (l *LibvirtClient) RunOnHost(remoteHostIP, remoteHostUser, remoteHostKey, c
 		log.Printf("[RunOnHost #%d] "+format, append([]any{id}, args...)...)
 	}
 
+
+
 	// The service key from config always wins over the per-host key passed in.
 	if l.cfg.PrivateKey != "" {
 		remoteHostKey = l.cfg.PrivateKey
 	}
+		log.Printf("[RunOnHost|| remote user %s remote hoste %v remote ssh key %s ", remoteHostUser, remoteHostIP, remoteHostKey)
+
 
 	// ---------------- local execution ----------------
 	if remoteHostIP == "" {
